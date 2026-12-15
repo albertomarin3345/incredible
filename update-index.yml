@@ -19,9 +19,7 @@ jobs:
 
       - name: Modify index.html
         run: |
-          # ===== AQUÍ VA TU LÓGICA DE MODIFICACIÓN =====
-          # Ejemplo: agregar un comentario con la fecha actual
-          echo "<!-- updated at $(date -u +%Y-%m-%dT%H:%M:%SZ) -->" >> index.html
+          sed -i 's|<h1>Mr. Fantástico</h1>|<h1>Mr. Alberto</h1>|' index.html
 
       - name: Commit and push
         run: |
