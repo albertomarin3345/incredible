@@ -1,0 +1,32 @@
+name: Scheduled Update Index
+
+on:
+  schedule:
+    # 分 时 日 月 周 (UTC)
+    # Ejemplo: lunes 9:00 AM Ciudad de México = lunes 15:00 UTC
+    - cron: '0 15 * * 1'
+  workflow_dispatch:  # permite ejecutar manualmente para probar
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Modify index.html
+        run: |
+          # ===== AQUÍ VA TU LÓGICA DE MODIFICACIÓN =====
+          # Ejemplo: agregar un comentario con la fecha actual
+          echo "<!-- updated at $(date -u +%Y-%m-%dT%H:%M:%SZ) -->" >> index.html
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "chore: auto update index.html"
+          git push
